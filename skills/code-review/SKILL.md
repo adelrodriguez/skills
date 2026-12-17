@@ -16,7 +16,7 @@ Fix verified findings with the smallest necessary change. Keep the review within
 
 ## Defaults and overrides
 
-- Use the agent tool's default Codex model unless the user names another model or provider. Resolve the available model at invocation time.
+- Use Astra 6.3 unless the user names another model or provider. Resolve the model ID that the agent tool offers for Astra 6.3 at invocation time.
 - Default to a maximum of three review rounds. If the user specifies a round limit, use it. Round 1 reviews the full change. Later rounds check only changed code and open findings.
 - Use the agent tool's default effort and execution budget unless the user requests an override. Report unsupported overrides. The round limit is separate from any token or execution budget.
 - If a round returns only nits, stop early. Declined nits and fixes limited to comments, documentation, or formatting need no new round.
@@ -25,10 +25,10 @@ Fix verified findings with the smallest necessary change. Keep the review within
 
 Examples:
 
-- `/code-review`: default Codex model, three rounds, default budget.
+- `/code-review`: Astra 6.3, three rounds, default budget.
 - `/code-review Claude`: Claude reviewer, other defaults unchanged.
 - `/code-review Claude, 5 rounds`: Claude reviewer, five-round limit.
-- `/code-review 5 rounds, high effort`: default Codex model with overrides.
+- `/code-review 5 rounds, high effort`: Astra 6.3 with overrides.
 
 ## Set the scope
 
@@ -45,7 +45,7 @@ List the repository's standards files, which document how its code should be wri
 
 ## Start the reviewer
 
-Use the available subagent tools. If they support model selection, select the requested model. Do not hardcode model IDs.
+Use the available subagent tools. If they support model selection, select the requested model. Do not hardcode model IDs. Look up the ID for the requested model name in the tool's model list.
 
 If the agent tool cannot spawn the selected model, start a reviewer using the same model as the main agent. State the fallback and reason. If subagents are unavailable, report that the independent review cannot run. Do not present a self-review as an independent review.
 
